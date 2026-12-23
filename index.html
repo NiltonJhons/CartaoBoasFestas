@@ -60,6 +60,9 @@ svg{height:100%;overflow:visible}
 @keyframes onda{from{box-shadow:0 0 0 0 #ffd36bcc}to{box-shadow:0 0 0 16px #ffd36b00}}
 
 /* enfeites */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{display:flex;align-items:center}
+main{width:100%;flex:none}
 canvas{z-index:1;opacity:.8}
 #som{display:none}
 .on #som{display:block}
@@ -292,6 +295,16 @@ document.addEventListener('visibilitychange', tocar);
 $('assin').textContent = ASSINATURA;
 
 render(); tick(); setInterval(tick, 1000); requestAnimationFrame(quadro);
+
+/* ajusta o cartão ao tamanho da tela */
+function ajustar(){
+  const m = document.querySelector('main');
+  m.style.transform = `scale(${Math.min(1, document.body.clientHeight / m.offsetHeight)})`;
+}
+addEventListener('resize', ajustar);
+document.fonts.ready.then(ajustar);
+setInterval(ajustar, 1000);
+ajustar();
 </script>
 </body>
 </html>
