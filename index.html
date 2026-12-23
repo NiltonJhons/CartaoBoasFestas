@@ -90,6 +90,56 @@ main::after{content:"🔔🎀🔔";position:absolute;top:44px;left:0;right:0;fon
 .chao span{animation:flutua 2.5s ease-in-out infinite}
 .ano .chao::before{left:0;right:0;height:118px;border-radius:0;background:repeating-linear-gradient(#0000 0 7px,#180b36 7px 14px),repeating-linear-gradient(90deg,#180b36 0 8px,#ffd36b 8px 13px,#180b36 13px 19px);clip-path:polygon(0 100%,0 45%,10% 45%,10% 20%,20% 20%,20% 55%,32% 55%,32% 5%,43% 5%,43% 48%,55% 48%,55% 25%,67% 25%,67% 60%,78% 60%,78% 10%,89% 10%,89% 40%,100% 40%,100% 100%)}
 @media(prefers-reduced-motion:reduce){.treno{display:none}.env,.numero,.taca,.enf,.chao span,.arte::before,.pisca i,body::before{animation:none}}
+html{overflow-x:hidden}
+body{position:relative;overflow:clip}
+.pisca{top:0}
+@media (max-width:600px){
+  main{min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;padding:62px 20px 100px}
+  main::before{inset:44px 6px 76px}
+  main::after{top:30px;font-size:24px}
+  h1{font-size:min(15vw,7.5svh)}
+  .arte{height:24svh;flex-shrink:0}
+  .arte::before{width:28svh;height:28svh}
+  .numero{font-size:min(28vw,13svh)}
+  .msg{font-size:clamp(13px,2.1svh,18px);line-height:1.4;margin:4px auto 8px}
+  .msg::before{margin-bottom:0}
+  .rot{font-size:15px;margin-bottom:8px}
+  .cont div{padding:6px 0 4px}
+  .cont b{font-size:24px}
+  .assin{font-size:25px;margin-top:6px}
+  .lua{top:calc(36px + env(safe-area-inset-top,0px));right:14px;width:32px;height:32px;box-shadow:inset -9px 4px 0 #ffeeb5}
+  .chao{height:76px;padding:0 6px 26px 62px;font-size:28px}
+  .chao::before,.ano .chao::before{height:46px}
+}
+#enviar{display:none;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;width:44px;height:44px;border-radius:50%;border:3px solid #fff3c4;background:#ffc94a;cursor:pointer}
+.on #enviar{display:grid;place-items:center}
+#enviar svg{width:24px;height:24px;fill:#4a2c00}
+#painel{margin:auto;width:min(320px,90vw);padding:20px;border:4px double var(--ouro);border-radius:20px;background:var(--b);color:var(--txt);text-align:center}
+#painel::backdrop{background:#000a}
+#painel label{display:block;font-weight:700;margin-bottom:10px}
+#nome{width:100%;padding:12px;border:0;border-radius:12px;font:400 18px Nunito,sans-serif;user-select:text;-webkit-user-select:text}
+#painel button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;font:700 16px Nunito,sans-serif;cursor:pointer}
+#compartilhar{background:var(--ouro);color:#3a2400}
+@media (max-width:600px){.chao{padding-right:62px}}
+@media (max-width:600px){
+  main{justify-content:space-evenly;padding:58px 30px 90px}
+  h1{font-size:min(17vw,8.5svh);padding:0}
+  .arte{height:26svh}
+  .arte::before{width:32svh;height:32svh}
+  .msg{font-size:clamp(14px,2.3svh,19px);line-height:1.45;margin:0 auto;text-wrap:balance}
+  .rot{font-size:clamp(14px,2.2svh,18px)}
+  .cont div{max-width:76px;padding:.9svh 0 .6svh}
+  .cont b{font-size:clamp(22px,4svh,34px);line-height:1.15}
+  .assin{font-size:clamp(26px,4.2svh,36px);margin:0}
+  .enf{height:calc(var(--h) * .5)}
+  main:has(#cont[hidden]) .arte{height:31svh}
+  main:has(#cont[hidden]) .msg{font-size:clamp(15px,2.6svh,21px)}
+  main:has(#cont[hidden]) .rot{font-size:clamp(17px,2.8svh,23px);margin:0}
+  .ano h1{font-size:min(14vw,8svh)}
+  .ano .arte{flex-direction:column}
+  .ano .numero{font-size:min(30vw,14svh)}
+  .ano .taca{position:static;font-size:7svh;line-height:1.2}
+}
 </style>
 </head>
 <body>
@@ -98,6 +148,13 @@ main::after{content:"🔔🎀🔔";position:absolute;top:44px;left:0;right:0;fon
   <span>Você recebeu um cartão<br>Toque para abrir</span>
 </button>
 <button id="som" aria-label="Ligar ou desligar a música">🎵</button>
+<button id="enviar" aria-label="Compartilhar cartão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.5-11 5 1-6 4-10 11-11z"/></svg></button>
+<dialog id="painel" aria-labelledby="rotNome">
+  <label id="rotNome" for="nome">Seu nome no cartão</label>
+  <input id="nome" maxlength="40" autocomplete="name" placeholder="Ex.: Maria">
+  <button id="compartilhar">Compartilhar</button>
+  <button id="fechar">Fechar</button>
+</dialog>
 <canvas id="fx"></canvas>
 <div class="pisca" id="pisca"></div>
 <div class="enf" style="left:4%;--h:175px;--c:#d92f45"></div>
@@ -143,7 +200,7 @@ const T = {
   anonovo:['Feliz Ano Novo','Que {ano} traga saúde, realização de sonhos e muitos motivos para viver!','Faltam para {ano}'],
   virada:['Feliz {ano}!','Um novo capítulo começou. Esse será o mais bonito de todos!','🎆 Bem-vindo, {ano}! 🎆']
 };
-let teste = null, atual = null;
+let teste = 3, atual = null;
 
 function fase(){
   if (teste !== null) return FASES[teste];
@@ -202,7 +259,7 @@ function tamanho(){
   const r = window.devicePixelRatio || 1;
   W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r,0,0,r,0,0);
 }
-tamanho(); new ResizeObserver(tamanho).observe(cv);
+tamanho(); addEventListener('resize', tamanho); addEventListener('load', tamanho);
 const neve = Array.from({length: calmo ? 30 : 90}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.4+.8, v:Math.random()*.9+.35, p:Math.random()*7}));
 
 let foguetes = [], proximo = 0;
@@ -277,7 +334,7 @@ $('capa').onclick = () => {
   aberto = true; tocar();
   setTimeout(() => { $('capa').classList.add('foi'); document.body.classList.add('on'); festa(); }, 750);
 };
-addEventListener('pointerup', e => { if (document.body.classList.contains('on') && !e.target.closest('#som')) explodir(e.clientX, e.clientY, root.classList.contains('ano') ? 70 : 28, root.classList.contains('ano') ? Math.floor(Math.random()*5) : 0); });
+addEventListener('pointerup', e => { if (document.body.classList.contains('on') && !e.target.closest('#som,#enviar,#painel')) explodir(e.clientX, e.clientY, root.classList.contains('ano') ? 70 : 28, root.classList.contains('ano') ? Math.floor(Math.random()*5) : 0); });
 
 /* músicas */
 const musica = new Audio(); musica.loop = true;
@@ -291,7 +348,24 @@ function tocar(){
 $('som').onclick = () => { som = !som; $('som').textContent = som ? '🎵' : '🔇'; $('som').classList.toggle('mudo', !som); tocar(); };
 document.addEventListener('visibilitychange', tocar);
 
-$('assin').textContent = ASSINATURA;
+const de = (new URLSearchParams(location.search).get('de') || '').trim().slice(0, 40);
+$('assin').textContent = de ? `Com muito carinho, ${de}` : ASSINATURA;
+$('enviar').onclick = () => $('painel').showModal();
+$('fechar').onclick = () => $('painel').close();
+$('nome').onkeydown = e => { if (e.key === 'Enter') $('compartilhar').click(); };
+$('compartilhar').onclick = async () => {
+  const nome = $('nome').value.trim();
+  if (!nome) return $('nome').focus();
+  const url = new URL(location.href);
+  url.searchParams.set('de', nome);
+  $('assin').textContent = `Com muito carinho, ${nome}`;
+  try {
+    if (navigator.share) await navigator.share({ title: 'Cartão de Boas Festas', text: `${nome} te enviou um cartão 🎁`, url: url.href });
+    else { await navigator.clipboard.writeText(url.href); $('compartilhar').textContent = 'Link copiado ✔'; }
+  } catch (e) {
+    if (e.name !== 'AbortError') prompt('Copie o link:', url.href);
+  }
+};
 
 render(); tick(); setInterval(tick, 1000); requestAnimationFrame(quadro);
 </script>
