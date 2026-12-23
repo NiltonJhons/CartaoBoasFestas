@@ -48,6 +48,7 @@ svg{height:100%;overflow:visible}
 .ano .treno,.ano .pisca{display:none}
 #capa{position:fixed;inset:0;z-index:5;border:0;width:100%;background:radial-gradient(circle,var(--a),var(--b));color:var(--txt);font:700 18px/1.7 Nunito,sans-serif;display:flex;flex-direction:column;gap:56px;align-items:center;justify-content:center;transition:opacity .7s,transform .7s,visibility .7s;cursor:pointer}
 #capa.foi{opacity:0;visibility:hidden;transform:scale(1.4)}
+#capa{height:100%}
 .env{width:260px;height:170px;background:var(--cor);border-radius:12px;position:relative;box-shadow:0 20px 45px #0009;perspective:600px;animation:flutua 2.4s ease-in-out infinite}
 .env::after{content:"";position:absolute;inset:0;border-radius:12px;background:#0003;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
 .aba{position:absolute;inset:0 0 auto;height:100px;background:#fff3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:1}
@@ -60,9 +61,6 @@ svg{height:100%;overflow:visible}
 @keyframes onda{from{box-shadow:0 0 0 0 #ffd36bcc}to{box-shadow:0 0 0 16px #ffd36b00}}
 
 /* enfeites */
-html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
-body{display:flex;align-items:center}
-main{width:100%;flex:none}
 canvas{z-index:1;opacity:.8}
 #som{display:none}
 .on #som{display:block}
@@ -202,9 +200,9 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W, H, faiscas = [], antes = 0;
 function tamanho(){
   const r = window.devicePixelRatio || 1;
-  W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r,0,0,r,0,0);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r,0,0,r,0,0);
 }
-tamanho(); addEventListener('resize', tamanho);
+tamanho(); new ResizeObserver(tamanho).observe(cv);
 const neve = Array.from({length: calmo ? 30 : 90}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.4+.8, v:Math.random()*.9+.35, p:Math.random()*7}));
 
 let foguetes = [], proximo = 0;
@@ -274,11 +272,12 @@ function quadro(t){
 
 /* interações */
 $('capa').onclick = () => {
+  if (aberto) return;
   $('capa').classList.add('aberto');
   aberto = true; tocar();
   setTimeout(() => { $('capa').classList.add('foi'); document.body.classList.add('on'); festa(); }, 750);
 };
-addEventListener('pointerdown', e => { if (document.body.classList.contains('on')) explodir(e.clientX, e.clientY, root.classList.contains('ano') ? 70 : 28, root.classList.contains('ano') ? Math.floor(Math.random()*5) : 0); });
+addEventListener('pointerup', e => { if (document.body.classList.contains('on') && !e.target.closest('#som')) explodir(e.clientX, e.clientY, root.classList.contains('ano') ? 70 : 28, root.classList.contains('ano') ? Math.floor(Math.random()*5) : 0); });
 
 /* músicas */
 const musica = new Audio(); musica.loop = true;
@@ -295,16 +294,6 @@ document.addEventListener('visibilitychange', tocar);
 $('assin').textContent = ASSINATURA;
 
 render(); tick(); setInterval(tick, 1000); requestAnimationFrame(quadro);
-
-/* ajusta o cartão ao tamanho da tela */
-function ajustar(){
-  const m = document.querySelector('main');
-  m.style.transform = `scale(${Math.min(1, document.body.clientHeight / m.offsetHeight)})`;
-}
-addEventListener('resize', ajustar);
-document.fonts.ready.then(ajustar);
-setInterval(ajustar, 1000);
-ajustar();
 </script>
 </body>
 </html>
