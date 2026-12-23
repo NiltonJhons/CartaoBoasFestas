@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartão de Boas Festas</title>
+<meta name="description" content="Cartão animado desejando boas festas.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;--a:#14506a;--b:#06141f;--ouro:#ffd36b;--cor:#d92f45;--txt:#fff8ea;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root.ano{--a:#43207a;--b:#090418;--cor:#6d35c9}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:var(--b);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{min-height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--txt);background:radial-gradient(130% 75% at 50% 0,var(--a),var(--b) 80%);overflow-x:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{position:relative;z-index:2;max-width:430px;margin:auto;padding:22px 16px 28px;text-align:center}
+main>*{opacity:0}
+.on main>*{animation:sobe .9s cubic-bezier(.2,.9,.3,1.3) forwards;animation-delay:calc(var(--i)*.18s)}
+@keyframes sobe{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+h1{font:400 clamp(52px,17vw,76px)/1.15 'Great Vibes',cursive;background:linear-gradient(100deg,#c8902c 20%,#fff3c4 40%,#ffd36b 55%,#c8902c 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:4px 6px;filter:drop-shadow(0 0 14px #ffb83366)}
+.on h1{animation:sobe .9s forwards,brilho 3.5s linear infinite}
+@keyframes brilho{from{background-position:120% 0}to{background-position:-130% 0}}
+.arte{height:250px;display:flex;justify-content:center;align-items:center;position:relative}
+svg{height:100%;overflow:visible}
+.l{animation:pisca 1.4s ease-in-out infinite alternate}
+@keyframes pisca{from{opacity:.25}to{opacity:1;filter:drop-shadow(0 0 6px currentColor)}}
+.estrela{transform-origin:100px 27px;animation:pulsa 1.8s ease-in-out infinite;filter:drop-shadow(0 0 9px #ffd36b)}
+@keyframes pulsa{50%{transform:scale(1.3) rotate(18deg)}}
+.fio{fill:none;stroke:#ffd36b;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round;animation:corre 1s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-18}}
+.numero{font:900 clamp(80px,28vw,118px)/1 Nunito,sans-serif;color:var(--ouro);text-shadow:0 0 12px #ffb833,0 0 40px #ff5fa2,0 6px 0 #9a6415;animation:flutua 2.6s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+.taca{position:absolute;bottom:6px;font-size:64px;animation:brinde 1.6s ease-in-out infinite;transform-origin:bottom}
+@keyframes brinde{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg) scale(1.12)}}
+.msg{font-size:18px;line-height:1.55;margin:12px auto 18px;max-width:330px}
+.rot{font-weight:700;font-size:17px;color:var(--ouro);margin-bottom:10px}
+.cont{display:flex;gap:9px;justify-content:center}
+.cont div{flex:1;max-width:82px;background:linear-gradient(var(--cor),#0006),var(--cor);border:1px solid #ffd36b88;border-radius:16px;padding:11px 0 8px;box-shadow:0 8px 22px #0007}
+.cont b{display:block;font-size:32px;font-weight:900;font-variant-numeric:tabular-nums}
+.cont small{font-size:12px}
+.pop{animation:pop .4s}
+@keyframes pop{from{transform:translateY(-10px) scale(1.25);opacity:.3}}
+.assin{font:400 32px 'Great Vibes',cursive;margin-top:22px;color:var(--ouro)}
+.lua{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));right:22px;width:48px;height:48px;border-radius:50%;box-shadow:inset -13px 6px 0 #ffeeb5;transform:rotate(-15deg);filter:drop-shadow(0 0 12px #ffe9a0)}
+.treno{position:fixed;top:9%;left:0;z-index:1;font-size:28px;white-space:nowrap;animation:voa 11s linear infinite}
+@keyframes voa{0%{transform:translate(110vw,30px)}60%,100%{transform:translate(-180px,-30px)}}
+.ano .treno,.ano .pisca{display:none}
+#capa{position:fixed;inset:0;z-index:5;border:0;width:100%;background:radial-gradient(circle,var(--a),var(--b));color:var(--txt);font:700 18px/1.7 Nunito,sans-serif;display:flex;flex-direction:column;gap:56px;align-items:center;justify-content:center;transition:opacity .7s,transform .7s,visibility .7s;cursor:pointer}
+#capa.foi{opacity:0;visibility:hidden;transform:scale(1.4)}
+.env{width:260px;height:170px;background:var(--cor);border-radius:12px;position:relative;box-shadow:0 20px 45px #0009;perspective:600px;animation:flutua 2.4s ease-in-out infinite}
+.env::after{content:"";position:absolute;inset:0;border-radius:12px;background:#0003;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.aba{position:absolute;inset:0 0 auto;height:100px;background:#fff3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:1}
+.aberto .aba{transform:rotateX(180deg)}
+.selo{position:absolute;left:50%;top:70px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#d79a2b);font-size:32px;line-height:62px;text-align:center;z-index:2;transition:.5s}
+.aberto .selo{transform:scale(0) rotate(180deg)}
+#som{position:fixed;left:14px;bottom:0;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;width:44px;height:44px;border-radius:50%;border:3px solid #fff3c4;background:radial-gradient(circle at 32% 28%,#fff6cf,#ffc94a 45%,#b87a14);font-size:18px;cursor:pointer;animation:onda 1.5s ease-out infinite}
+#som:active{scale:.9}
+#som.mudo{animation:none;filter:grayscale(1);opacity:.7}
+@keyframes onda{from{box-shadow:0 0 0 0 #ffd36bcc}to{box-shadow:0 0 0 16px #ffd36b00}}
+
+/* enfeites */
+canvas{z-index:1;opacity:.8}
+#som{display:none}
+.on #som{display:block}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000),radial-gradient(1px 1px at 90px 90px,#ffe9a0,#0000),radial-gradient(2px 2px at 140px 40px,#fff,#0000);background-size:170px 130px;animation:acende 2s ease-in-out infinite alternate}
+@keyframes acende{to{opacity:.3}}
+main{padding:84px 20px 190px}
+main::before{content:"";position:absolute;inset:58px 6px 132px;z-index:-1;border:4px double #ffd36b;border-radius:28px;background:linear-gradient(160deg,#ffffff1c,#ffffff05 45%,#ffd36b18);box-shadow:0 0 28px #ffd36b55,inset 0 0 40px #ffd36b22}
+main::after{content:"🔔🎀🔔";position:absolute;top:44px;left:0;right:0;font-size:30px;filter:drop-shadow(0 3px 6px #0008)}
+.ano main::after{content:"🎉✨🎉"}
+.pisca{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:0 4px;border-top:3px solid #2f7a4c;z-index:6;pointer-events:none}
+.pisca i{position:relative;width:11px;height:17px;margin-top:var(--m);border-radius:50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 14px 4px var(--c);animation:acende .8s ease-in-out infinite alternate}
+.pisca i::before{content:"";position:absolute;left:4px;bottom:100%;width:2px;height:var(--m);background:#2f7a4c}
+.enf{position:absolute;top:0;width:2px;height:var(--h);background:#ffd36baa;transform-origin:top;animation:balanca 2.8s ease-in-out infinite alternate;z-index:1;pointer-events:none}
+.enf::after{content:"✦";position:absolute;top:100%;left:-15px;width:32px;height:32px;border-radius:50%;line-height:32px;text-align:center;color:#fffa;background:radial-gradient(circle at 32% 28%,#fff,var(--c) 30%,#2a0a10);box-shadow:0 0 16px var(--c)}
+@keyframes balanca{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.arte::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(#ffd36b40 0 9deg,#0000 9deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 30%,#0000);mask:radial-gradient(closest-side,#000 30%,#0000);animation:gira 30s linear infinite}
+.arte svg,#novo{position:relative}
+@keyframes gira{to{transform:rotate(1turn)}}
+.msg::before{content:"✦ ❄ ✦";display:block;color:var(--ouro);margin-bottom:6px;letter-spacing:6px}
+.ano .msg::before{content:"✦ ★ ✦"}
+.cont div{position:relative}
+.cont div::before{content:"";position:absolute;top:-5px;left:6px;right:6px;height:10px;border-radius:10px;background:#fff;box-shadow:0 3px 5px #0005}
+.ano .cont div::before{background:var(--ouro);box-shadow:0 0 10px var(--ouro)}
+.lua{top:calc(62px + env(safe-area-inset-top,0px))}
+.chao{position:absolute;left:0;right:0;bottom:0;height:130px;z-index:1;display:flex;justify-content:space-around;align-items:flex-end;padding-bottom:66px;font-size:44px;pointer-events:none}
+.chao::before{content:"";position:absolute;z-index:-1;left:-12px;right:-12px;bottom:0;height:84px;border-radius:50% 50% 0 0/70% 70% 0 0;background:linear-gradient(#fff,#a9cbe6)}
+.chao span{animation:flutua 2.5s ease-in-out infinite}
+.ano .chao::before{left:0;right:0;height:118px;border-radius:0;background:repeating-linear-gradient(#0000 0 7px,#180b36 7px 14px),repeating-linear-gradient(90deg,#180b36 0 8px,#ffd36b 8px 13px,#180b36 13px 19px);clip-path:polygon(0 100%,0 45%,10% 45%,10% 20%,20% 20%,20% 55%,32% 55%,32% 5%,43% 5%,43% 48%,55% 48%,55% 25%,67% 25%,67% 60%,78% 60%,78% 10%,89% 10%,89% 40%,100% 40%,100% 100%)}
+@media(prefers-reduced-motion:reduce){.treno{display:none}.env,.numero,.taca,.enf,.chao span,.arte::before,.pisca i,body::before{animation:none}}
+</style>
+</head>
+<body>
+<button id="capa">
+  <span class="env"><span class="aba"></span><span class="selo">🎄</span></span>
+  <span>Você recebeu um cartão<br>Toque para abrir</span>
+</button>
+<button id="som" aria-label="Ligar ou desligar a música">🎵</button>
+<canvas id="fx"></canvas>
+<div class="pisca" id="pisca"></div>
+<div class="enf" style="left:4%;--h:175px;--c:#d92f45"></div>
+<div class="enf" style="left:12%;--h:46px;--c:#2f8fe0"></div>
+<div class="enf" style="right:4%;--h:235px;--c:#e0a52f"></div>
+<div class="lua"></div>
+<div class="treno">🦌🦌🦌🛷🎅</div>
+<main>
+  <h1 id="titulo" style="--i:0"></h1>
+  <div class="arte" style="--i:1">
+    <svg id="arvore" viewBox="0 0 200 232" role="img" aria-label="Árvore de Natal iluminada">
+      <rect x="88" y="190" width="24" height="30" fill="#7a4a27"/>
+      <path d="M100 103L184 198Q100 214 16 198Z" fill="#12663f"/>
+      <path d="M100 64L167 148Q100 164 33 148Z" fill="#188050"/>
+      <path d="M100 30L151 98Q100 112 49 98Z" fill="#22985f"/>
+      <path class="fio" d="M70 84Q100 100 130 82M56 132Q100 155 146 126M38 180Q100 208 166 174"/>
+      <g id="luzes"></g>
+      <path class="estrela" d="M100 10l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#ffd36b"/>
+      <g id="presentes"></g>
+    </svg>
+    <div id="novo" hidden><div class="numero" id="numAno"></div></div>
+    <div class="taca" id="taca" hidden>🥂</div>
+  </div>
+  <p class="msg" id="msg" style="--i:2"></p>
+  <section style="--i:3">
+    <p class="rot" id="rot"></p>
+    <div class="cont" id="cont">
+      <div><b></b><small>dias</small></div><div><b></b><small>horas</small></div><div><b></b><small>min</small></div><div><b></b><small>seg</small></div>
+    </div>
+  </section>
+  <p class="assin" id="assin" style="--i:4"></p>
+  <div class="chao" id="chao" style="--i:5"></div>
+</main>
+<script>
+
+const ASSINATURA = "Com muito carinho, Nilton";
+
+const $ = id => document.getElementById(id), root = document.documentElement;
+const FASES = ['natal','diaNatal','anonovo','virada'];
+const T = {
+  natal:['Feliz Natal','Que a magia desta data encha sua casa de luz, paz e muito amor.','Faltam para o Natal'],
+  diaNatal:['Feliz Natal!','Hoje é dia de abraçar quem a gente ama. Que sua mesa esteja cheia de alegria!','🎁 Chegou o grande dia! 🎁'],
+  anonovo:['Feliz Ano Novo','Que {ano} traga saúde, realização de sonhos e muitos motivos para viver!','Faltam para {ano}'],
+  virada:['Feliz {ano}!','Um novo capítulo começou. Esse será o mais bonito de todos!','🎆 Bem-vindo, {ano}! 🎆']
+};
+let teste = 3, atual = null;
+
+function fase(){
+  if (teste !== null) return FASES[teste];
+  const n = new Date(), m = n.getMonth(), d = n.getDate();
+  if (m === 0) return 'virada';
+  if (m === 11 && d === 25) return 'diaNatal';
+  if (m === 11 && d > 25) return 'anonovo';
+  return 'natal';
+}
+const anoBase = () => new Date().getFullYear() - (new Date().getMonth() === 0 ? 1 : 0);
+
+function render(){
+  atual = fase();
+  const ano = atual === 'anonovo' || atual === 'virada';
+  const txt = T[atual].map(s => s.replace('{ano}', anoBase() + 1));
+  root.classList.toggle('ano', ano);
+  document.querySelector('.selo').textContent = ano ? '🥂' : '🎄';
+  $('titulo').textContent = txt[0];
+  $('msg').textContent = txt[1];
+  $('rot').textContent = txt[2];
+  $('arvore').style.display = ano ? 'none' : '';
+  $('novo').hidden = $('taca').hidden = !ano;
+  $('numAno').textContent = anoBase() + 1;
+  $('chao').innerHTML = (ano ? ['🎉','🍾','🎆','🥳','🎉'] : ['🌲','⛄','🎁','🦌','🌲']).map((e, i) => `<span style="animation-delay:-${i*.5}s">${e}</span>`).join('');
+  $('cont').hidden = atual === 'diaNatal' || atual === 'virada';
+  tocar();
+}
+function tick(){
+  if (fase() !== atual){ render(); festa(); }
+  if ($('cont').hidden) return;
+  const alvo = atual === 'natal' ? new Date(anoBase(), 11, 25) : new Date(anoBase() + 1, 0, 1);
+  const s = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
+  const v = [s / 86400, s % 86400 / 3600, s % 3600 / 60, s % 60];
+  document.querySelectorAll('.cont b').forEach((e, i) => {
+    const t = String(Math.floor(v[i])).padStart(2, '0');
+    if (e.textContent !== t){ e.textContent = t; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
+  });
+}
+
+/* luzes da árvore */
+const cores = ['#ff4d5e','#ffd36b','#5ecbff','#ff8ae2','#fff'];
+$('luzes').innerHTML = [[100,54],[84,80],[118,86],[101,93],[72,128],[97,122],[128,134],[88,147],[116,155],[52,178],[78,186],[105,176],[136,188],[154,176],[100,200]]
+  .map(([x,y], i) => `<circle class="l" cx="${x}" cy="${y}" r="4.8" fill="${cores[i%5]}" color="${cores[i%5]}" style="animation-delay:${(i*.37)%1.4}s"/>`).join('');
+
+$('pisca').innerHTML = Array.from({length:17}, (_, i) => `<i style="--c:${cores[i%5]};--m:${6 + Math.abs(Math.sin(i*.8))*18}px;animation-delay:${(i%4)*.25}s"></i>`).join('');
+
+/* presentes embaixo da árvore */
+$('presentes').innerHTML = [[20,194,36,38,'#d92f45','#ffd36b'],[58,200,30,32,'#3b82d6','#fff'],[138,197,34,35,'#2fb36d','#d92f45']]
+  .map(([x,y,w,h,cor,fita]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${cor}" stroke="#0005"/><path fill="${fita}" d="M${x+w/2-3} ${y}h6v${h}h-6zM${x} ${y+6}h${w}v5h${-w}zM${x+w/2} ${y}c-6-12-17-3 0 0c17-3 6-12 0 0z"/>`).join('');
+
+/* neve e fogos */
+const cv = $('fx'), c = cv.getContext('2d');
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, faiscas = [], antes = 0;
+function tamanho(){
+  const r = window.devicePixelRatio || 1;
+  W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r,0,0,r,0,0);
+}
+tamanho(); addEventListener('resize', tamanho);
+const neve = Array.from({length: calmo ? 30 : 90}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.4+.8, v:Math.random()*.9+.35, p:Math.random()*7}));
+
+let foguetes = [], proximo = 0;
+function lancar(){
+  foguetes.push({x:W*(.12+Math.random()*.76), y:H+10, ty:H*(.1+Math.random()*.36), vy:-(11+Math.random()*3), h:Math.random()*360});
+}
+/* tipos: 0 esfera, 1 anel, 2 coração, 3 chuva dourada, 4 duas cores */
+function explodir(x, y, n = 48, tipo = 0, h = Math.random()*360){
+  for (let i = 0; i < n; i++){
+    const a = Math.PI*2*i/n;
+    let f = Math.random()*3.5 + 1.5, cor = h + Math.random()*40, g = .045, d = .014;
+    if (tipo === 1) f = 5.5;
+    if (tipo === 3){ cor = 38 + Math.random()*14; g = .07; d = .008; }
+    if (tipo === 4){ f = i%2 ? 6 : 3; cor = i%2 ? h : h + 180; }
+    let vx = Math.cos(a)*f, vy = Math.sin(a)*f;
+    if (tipo === 2){
+      cor = 335 + Math.random()*20;
+      vx = Math.sin(a)**3 * 5;
+      vy = -(13*Math.cos(a) - 5*Math.cos(2*a) - 2*Math.cos(3*a) - Math.cos(4*a)) / 3.2;
+    }
+    faiscas.push({x, y, vx, vy, g, d, a:1, h:cor});
+  }
+}
+function festa(){
+  const ano = root.classList.contains('ano');
+    [0,900].forEach(t => setTimeout(() => ano ? lancar() : explodir(W*(.15+Math.random()*.7), H*(.1+Math.random()*.4)), t));
+}
+function bola(x, y, r, cor){ c.fillStyle = cor; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+function quadro(t){
+  const k = Math.min((t - antes) / 16.7, 3); antes = t;
+  const ano = root.classList.contains('ano');
+  if (ano){
+    c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = `rgba(0,0,0,${Math.min(.2*k,1)})`; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'lighter';
+    if (!calmo && !document.hidden && (proximo -= k) <= 0){
+      lancar();
+      proximo = 60 + Math.random()*40;
+    }
+  } else {
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0, 0, W, H);
+    foguetes = [];
+    neve.forEach(f => {
+      f.y += f.v * k; f.x += Math.sin(t/900 + f.p) * .4 * k;
+      if (f.y > H){ f.y = -5; f.x = Math.random() * W; }
+      if (f.r > 2.5){ c.fillStyle = '#fff'; c.font = `${f.r*5}px serif`; c.fillText('❄', f.x, f.y); }
+      else bola(f.x, f.y, f.r, '#ffffffcc');
+    });
+  }
+  foguetes = foguetes.filter(r => {
+    r.y += r.vy*k; r.vy += .09*k;
+    bola(r.x, r.y, 3, '#fff2b8'); bola(r.x + Math.random()*6 - 3, r.y + 10, 1.8, '#ff9a3c');
+    if (r.y > r.ty && r.vy < -1) return true;
+    explodir(r.x, r.y, 55, Math.floor(Math.random()*5), r.h);
+    return false;
+  });
+  faiscas = faiscas.filter(p => p.a > 0);
+  faiscas.forEach(p => {
+    p.x += p.vx*k; p.y += p.vy*k; p.vx *= .97; p.vy = p.vy*.97 + p.g*k; p.a -= p.d*k;
+    const a = Math.max(p.a, 0), brilha = a < .5 && Math.random() < .2;
+    if (ano) bola(p.x, p.y, 6, `hsla(${p.h},100%,60%,${a*.16})`);
+    bola(p.x, p.y, brilha ? 3 : 2.3, `hsla(${p.h},100%,${brilha ? 95 : 68}%,${a})`);
+  });
+  requestAnimationFrame(quadro);
+}
+
+/* interações */
+$('capa').onclick = () => {
+  $('capa').classList.add('aberto');
+  aberto = true; tocar();
+  setTimeout(() => { $('capa').classList.add('foi'); document.body.classList.add('on'); festa(); }, 750);
+};
+addEventListener('pointerdown', e => { if (document.body.classList.contains('on')) explodir(e.clientX, e.clientY, root.classList.contains('ano') ? 70 : 28, root.classList.contains('ano') ? Math.floor(Math.random()*5) : 0); });
+
+/* músicas */
+const musica = new Audio(); musica.loop = true;
+let aberto = false, som = true;
+function tocar(){
+  const arq = root.classList.contains('ano') ? 'LetMeLoveYou.mp3' : 'JingleBells.mp3';
+  if (musica.dataset.arq !== arq){ musica.dataset.arq = arq; musica.src = arq; }
+  if (aberto && som && !document.hidden) musica.play().catch(() => {});
+  else musica.pause();
+}
+$('som').onclick = () => { som = !som; $('som').textContent = som ? '🎵' : '🔇'; $('som').classList.toggle('mudo', !som); tocar(); };
+document.addEventListener('visibilitychange', tocar);
+
+$('assin').textContent = ASSINATURA;
+
+render(); tick(); setInterval(tick, 1000); requestAnimationFrame(quadro);
+</script>
+</body>
+</html>
