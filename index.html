@@ -281,7 +281,7 @@ addEventListener('pointerdown', e => { if (document.body.classList.contains('on'
 const musica = new Audio(); musica.loop = true;
 let aberto = false, som = true;
 function tocar(){
-  const arq = root.classList.contains('ano') ? 'LetMeLoveYou.mp3' : 'JingleBells.mp3';
+  const arq = root.classList.contains('ano') ? 'audio/LetMeLoveYou.mp3' : 'audio/JingleBells.mp3';
   if (musica.dataset.arq !== arq){ musica.dataset.arq = arq; musica.src = arq; }
   if (aberto && som && !document.hidden) musica.play().catch(() => {});
   else musica.pause();
